@@ -11,6 +11,33 @@ Review a video for signs of facial manipulation. Start with a short clip where t
 | --- | --- | --- | --- |
 | `POST /v1/video/check` | MP4 or MOV | 50 MiB · 60 seconds · 2,073,600 pixels | **5 credits** |
 
+## Run the JavaScript example with Node.js
+
+**[Download check.js](https://github.com/DeepfakeShield-Online/deepfake-video-detector/raw/refs/heads/main/check.js)** · [View source](check.js) · Node.js 22+ · No npm packages required
+
+Save `check.js` and your sample in the same folder. Open a terminal there and check your version with `node --version`. Copy your key from the [developer dashboard](https://deepfakeshield.online/dashboard/developers). Run one of the following commands and paste the key at the hidden prompt. Skip this step if `DEEPFAKESHIELD_API_KEY` is already set.
+
+**Windows PowerShell**
+
+```powershell
+$env:DEEPFAKESHIELD_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'API key' -AsSecureString)).Password
+```
+
+**Bash on Linux or macOS**
+
+```bash
+read -rs -p 'API key: ' DEEPFAKESHIELD_API_KEY && export DEEPFAKESHIELD_API_KEY
+echo
+```
+
+In the same terminal, replace `clip.mp4` with your filename and run this command.
+
+```bash
+node check.js clip.mp4
+```
+
+The script uploads your file, prints the job ID and polls for a JSON result. Each completed check costs **5 credits**. Resume an existing job with `node check.js --job YOUR_JOB_ID` to avoid another upload. Use `node check.js --help` for usage. Keep the key on your server and close the terminal when finished.
+
 ## Run the Python example
 
 **[Download check.py](https://github.com/DeepfakeShield-Online/deepfake-video-detector/raw/refs/heads/main/check.py)** · [View source](check.py) · Python 3.9+ · No packages to install
