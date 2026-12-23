@@ -5,7 +5,7 @@
 Review a video for signs of facial manipulation. Start with a short clip where the face is visible. A facial analysis does not verify the audio or the claims made in the clip.
 
 > [!IMPORTANT]
-> **To get your API key, visit [deepfakeshield.online](https://deepfakeshield.online/).** Sign in, open the developer dashboard and generate a key. Save it immediately. The full key appears only once.
+> **To get your API key, visit [deepfakeshield.online](https://deepfakeshield.online/).** Sign in and open the [developer dashboard](https://deepfakeshield.online/dashboard/developers) to generate a key. You can view your API key there anytime and use the **Copy** button to copy it.
 
 | DeepFakeShield REST API | Accepted media | Default limits | Per completed check |
 | --- | --- | --- | --- |
