@@ -11,6 +11,26 @@ Review a video for signs of facial manipulation. Start with a short clip where t
 | --- | --- | --- | --- |
 | `POST /v1/video/check` | MP4 or MOV | 50 MiB · 60 seconds · 2,073,600 pixels | **5 credits** |
 
+## Run the Python example
+
+**[Download check.py](https://github.com/DeepfakeShield-Online/deepfake-video-detector/raw/refs/heads/main/check.py)** · [View source](check.py) · Python 3.9+ · No packages to install
+
+1. Save the script and your video in the same folder. Open a terminal there.
+2. Run the command below, replacing `clip.mp4` with your filename. On Windows, use `py` if `python` is unavailable. On macOS or Linux, use `python3` if needed.
+3. Paste your key from the [developer dashboard](https://deepfakeshield.online/dashboard/developers) at the hidden prompt and press Enter. If you already set `DEEPFAKESHIELD_API_KEY`, the script uses it automatically.
+
+```bash
+python check.py clip.mp4
+```
+
+The script uploads your file to DeepFakeShield, prints a job ID and waits for JSON results. Each completed check uses **5 credits**. Only upload media you have permission to share. Keep your key private.
+
+**Interrupted?** Run `python check.py --job YOUR_JOB_ID` to retrieve the result without submitting another upload. For help, run `python check.py --help`.
+
+## Integrate the API into your application
+
+The examples below use an environment variable. The standalone script above also works without one.
+
 ## 1. Configure your API key
 
 Choose an [API credit pack](https://deepfakeshield.online/deepfake-detection-api/). Website credits and API credits have separate balances. Use a server-side secret manager in production. For a local test, set the variable in your terminal using the placeholder below as a guide.
@@ -27,9 +47,9 @@ $env:DEEPFAKESHIELD_API_KEY = 'YOUR_API_KEY'
 
 Keep the real key out of Git, shell history, frontend code and issue reports. Use only media you have permission to upload.
 
-## 2. Run a check with Python
+## 2. Python integration with Requests
 
-Install Requests with `python -m pip install requests`. Save this example as `check.py` and run `python check.py clip.mp4` from the folder containing your sample. Each new run submits a new job.
+Install Requests with `python -m pip install requests`. Save this example as `example.py` and run `python example.py clip.mp4` from the folder containing your sample. Each new run submits a new job.
 
 ```python
 import os, sys, time, uuid
