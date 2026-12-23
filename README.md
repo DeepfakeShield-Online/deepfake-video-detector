@@ -2,7 +2,7 @@
 
 [![Get an API key](https://img.shields.io/badge/Get_an_API_key-0969DA?style=for-the-badge&logo=keycdn&logoColor=white)](https://deepfakeshield.online/) [![API reference](https://img.shields.io/badge/API_reference-182B45?style=for-the-badge)](https://deepfakeshield.online/deepfake-detection-api/docs/) [![Try online](https://img.shields.io/badge/Try_online-087E70?style=for-the-badge)](https://deepfakeshield.online/deepfake-video-detector/)
 
-Review a video for signs of facial manipulation. Start with a short clip where the face is visible. A facial analysis does not verify the audio or the claims made in the clip.
+Has someone altered a face in a video? Send an MP4 or MOV clip to DeepFakeShield and use the result to decide which recordings deserve a closer look.
 
 > [!IMPORTANT]
 > **To get your API key, visit [deepfakeshield.online](https://deepfakeshield.online/).** Sign in and open the [developer dashboard](https://deepfakeshield.online/dashboard/developers) to generate a key. You can view your API key there anytime and use the **Copy** button to copy it.
@@ -11,7 +11,24 @@ Review a video for signs of facial manipulation. Start with a short clip where t
 | --- | --- | --- | --- |
 | `POST /v1/video/check` | MP4 or MOV | 50 MiB · 60 seconds · 2,073,600 pixels | **5 credits** |
 
-## Run the JavaScript example with Node.js
+## 💡 Use cases
+
+- **Newsrooms** · Check a viral interview clip and compare it with the full recording before quoting the speaker.
+- **Content moderation** · Prioritize reported videos for human review when the detector flags facial manipulation.
+- **Impersonation reports** · Examine a suspected fake endorsement and confirm it through the person’s official channels.
+
+> [!TIP]
+> Choose a segment where the face is clearly visible. A facial check cannot verify the audio or the speaker’s claims.
+
+## 🚀 Get started
+
+Choose one example for your first check. Both downloadable scripts handle the upload and wait for the result. Each new upload starts a separate job.
+
+**[Node.js](#nodejs) · [Python](#python) · [cURL](#curl)**
+
+<a id="nodejs"></a>
+
+### 🟢 Run the JavaScript example with Node.js
 
 **[Download check.js](https://github.com/DeepfakeShield-Online/deepfake-video-detector/raw/refs/heads/main/check.js)** · [View source](check.js) · Node.js 22+ · No npm packages required
 
@@ -38,7 +55,9 @@ node check.js clip.mp4
 
 The script uploads your file, prints the job ID and polls for a JSON result. Each completed check costs **5 credits**. Resume an existing job with `node check.js --job YOUR_JOB_ID` to avoid another upload. Use `node check.js --help` for usage. Keep the key on your server and close the terminal when finished.
 
-## Run the Python example
+<a id="python"></a>
+
+### 🐍 Run the Python example
 
 **[Download check.py](https://github.com/DeepfakeShield-Online/deepfake-video-detector/raw/refs/heads/main/check.py)** · [View source](check.py) · Python 3.9+ · No packages to install
 
@@ -54,11 +73,11 @@ The script uploads your file to DeepFakeShield, prints a job ID and waits for JS
 
 **Interrupted?** Run `python check.py --job YOUR_JOB_ID` to retrieve the result without submitting another upload. For help, run `python check.py --help`.
 
-## Integrate the API into your application
+## 🔌 Integrate the API into your application
 
 The examples below use an environment variable. The standalone script above also works without one.
 
-## 1. Configure your API key
+### 1. Configure your API key
 
 Choose an [API credit pack](https://deepfakeshield.online/deepfake-detection-api/). Website credits and API credits have separate balances. Use a server-side secret manager in production. For a local test, set the variable in your terminal using the placeholder below as a guide.
 
@@ -74,7 +93,7 @@ $env:DEEPFAKESHIELD_API_KEY = 'YOUR_API_KEY'
 
 Keep the real key out of Git, shell history, frontend code and issue reports. Use only media you have permission to upload.
 
-## 2. Python integration with Requests
+### 2. Python integration with Requests
 
 Install Requests with `python -m pip install requests`. Save this example as `example.py` and run `python example.py clip.mp4` from the folder containing your sample. Each new run submits a new job.
 
@@ -111,7 +130,9 @@ else:
     raise SystemExit(f"Resume polling job {job_id} later.")
 ```
 
-## 3. Alternative quickstart with cURL
+<a id="curl"></a>
+
+### 3. Submit a request with cURL
 
 In Bash, submit once. HTTP 202 means the upload was accepted. Copy the returned `job_id` into the second command.
 
@@ -129,7 +150,7 @@ curl -sS "https://api.deepfakeshield.online/v1/jobs/$JOB_ID" \
   -H "Authorization: Bearer $DEEPFAKESHIELD_API_KEY"
 ```
 
-## Reading the result
+## 📊 Reading the result
 
 Repeat only the GET every 2–5 seconds while the status is `pending` or `processing`. Stop on `completed`, `failed` or `model_not_configured`.
 
@@ -146,7 +167,7 @@ Illustrative excerpt from a completed response
 
 A fake result flags the clip for review. Compare it with the original recording before drawing conclusions. Confidence is a model score. A completed check consumes credits regardless of the verdict.
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 | HTTP | Next step |
 | --- | --- |
@@ -154,5 +175,9 @@ A fake result flags the clip for review. Compare it with the original recording 
 | 409 | Reuse a request ID only for an uncertain retry with identical bytes and the same model. |
 | 413 or 415 | Check the size and format against the table above. |
 | 429 | Respect `Retry-After` and reduce concurrency. Resume an existing job by ID. |
+
+## 🌐 Explore DeepFakeShield
+
+**[Try the video detector online](https://deepfakeshield.online/deepfake-video-detector/)** · [API credit packs](https://deepfakeshield.online/deepfake-detection-api/) · [All developer guides](https://github.com/DeepfakeShield-Online)
 
 [Full API reference](https://deepfakeshield.online/deepfake-detection-api/docs/) · [Contact support](mailto:contact@deepfakeshield.online) · [Deepfake Image Detector](https://github.com/DeepfakeShield-Online/deepfake-image-detector) · [Face Liveness Detector](https://github.com/DeepfakeShield-Online/face-liveness-detector)
