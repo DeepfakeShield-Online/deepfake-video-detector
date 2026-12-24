@@ -186,4 +186,14 @@ A fake result flags the clip for review. Compare it with the original recording 
 
 **[Try the video detector online](https://deepfakeshield.online/deepfake-video-detector/)** · [API credit packs](https://deepfakeshield.online/deepfake-detection-api/) · [All developer guides](https://github.com/DeepfakeShield-Online)
 
-[Full API reference](https://deepfakeshield.online/deepfake-detection-api/docs/) · [Contact support](mailto:contact@deepfakeshield.online) · [Deepfake Image Detector](https://github.com/DeepfakeShield-Online/deepfake-image-detector) · [Face Liveness Detector](https://github.com/DeepfakeShield-Online/face-liveness-detector)
+[Full API reference](https://deepfakeshield.online/deepfake-detection-api/docs/) · [Deepfake Image Detector](https://github.com/DeepfakeShield-Online/deepfake-image-detector) · [Face Liveness Detector](https://github.com/DeepfakeShield-Online/face-liveness-detector)
+
+## 💬 Contact & Support
+
+Need help integrating the API, understanding a detection result, or choosing a credit pack? Reach the DeepFakeShield team through any of these channels.
+
+- 📧 **Email** · [contact@deepfakeshield.online](mailto:contact@deepfakeshield.online)
+- 💬 **WhatsApp** · [+1 (786) 490-7472](https://wa.me/17864907472)
+- ✈️ **Telegram** · [@deepfakeshield_online](https://t.me/deepfakeshield_online)
+
+For API issues, include the endpoint and HTTP status code if available. Please leave out API keys and personal data.
